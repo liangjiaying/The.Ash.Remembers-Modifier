@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8"><title>trainer harness</title>
+<style>html,body{margin:0;height:100%;background:#1b1512;color:#ddd;font-family:sans-serif}#bg{position:fixed;inset:0;background:radial-gradient(circle at 40% 30%,#3a2418,#120d0a 70%)}#content{position:fixed;left:40px;top:40px;font-size:20px;color:#c9a26a}</style>
+</head><body><script>window.__errors=[];window.addEventListener("error",function(e){window.__errors.push(String(e.message)+" @"+e.lineno);});window.addEventListener("unhandledrejection",function(e){window.__errors.push("rej:"+e.reason);});</script><div id="bg"></div><div id="content">EMBERWAKE mock page</div>
+<script>
+/* ---- 模拟 game.js 顶层声明（classic script） ---- */
+const CFG = { saveKey: 'emberwake_save_v1', maxLevel: 100 };
+const dirty = { sidebar: true, content: true, inv: true, log: true, topbar: true, hud: true };
+const ITEMS = {};
+const BOOSTS = {
+  lucky_charm: { name: 'Glückselixier', glyph: 'potion', dur: 240000, kind: 'luck', amt: 0.5 },
+  swift_brew: { name: 'Hastetrank', glyph: 'potion', dur: 150000, kind: 'speed', amt: 0.2 },
+  arcane_tonic: { name: 'Arkan-Tonikum', glyph: 'potion', dur: 150000, kind: 'magic_dmg', amt: 0.15 },
+  berserker_brew: { name: 'Berserker-Sud', glyph: 'potion', dur: 180000, kind: 'melee_dmg', amt: 0.28 },
+  ember_heart_elixir: { name: 'Glutherz-Elixier', glyph: 'potion', dur: 600000, kind: 'glut_start', amt: 1 },
+  aufbruch: { name: 'Aufbruch', glyph: 'flame', dur: 600000, kind: 'xp', amt: 0.5 },
+  ev_fluss: { name: 'Flussflüstern', glyph: 'fish', dur: 240000, kind: 'speed_fishing', amt: 0.2 },
+  fluch_tempo: { name: 'Fluch', glyph: 'skull', dur: 300000, kind: 'speed', amt: -0.1 },
+};
+const CRATES = {"wooden_crate": {}, "iron_cache": {}, "veteran_chest": {}, "tyrant_hoard": {}, "astral_chest": {}, "pandemonium_hoard": {}, "event_crate": {}, "night_crate": {}, "schatztruhe": {}, "hort_chest": {}, "hort_hoard": {}, "schatztruhe_klein": {}};
+const SP_TRUHE_STUFE = {"truhe_schilf": 1, "truhe_kassette": 1, "truhe_schrein": 1, "truhe_reliquiar": 1, "truhe_ader": 1, "truhe_eisen": 1, "truhe_grund": 1};
+let S = {"gold": 836957, "huntPts": 162601, "eventMarks": 2395, "rebirth": {"soot": 23, "rebirths": 6}, "inventory": {"glutlot": 1449, "wl_docht": 1, "sk_ritzgriff": 1, "sk_kerbklinge": 1, "ar_lotstein": 1, "sb_schlackenkeil": 1, "frostklage_r2": 1, "rs_knochenspindel": 1, "gs_glimmdorn": 1, "fs_sehnenknoten": 1, "wz_aschekeim": 1, "coins": 836957, "sp_glutmade_roh": 9468, "mudcarp": 251, "forgotten_coin": 5659, "ash": 164751, "coal": 22068, "sardine": 70, "sp_glutflosser": 37, "tin_ore": 1138, "copper_ore": 1235, "iron_ore": 876, "guhweed": 3045, "silk_glove": 3764, "carved_dust": 4675, "pocket_watch": 1563, "truhe_kassette": 1, "glasseel": 87086, "oak_log": 494, "bloodroot": 2366, "shark": 4672, "royal_jewel": 216, "gold_ore": 20166, "sp_spaltenauge": 1232, "truhe_reliquiar": 7, "sl_spiegel": 5, "lucky_charm": 911, "thieves_sigil": 515, "rat_tail": 223, "goblin_ear": 941, "uralter_balken": 484, "soul_ash": 14291, "stein_block": 11906, "raw_bernstein": 6522, "raw_froststein": 8510, "raw_glutstein": 7833, "arcane_tonic": 7, "silver_ore": 346, "health_draught": 97, "ironskin_draught": 7, "hunters_draught": 7, "glut_essence": 6, "moonglim_herb": 3346, "quarzsand": 6298, "star_shard": 7, "iron_bar": 1073, "rough_haft": 705, "yew_log": 7665, "oak_grip": 1066, "emerald": 23835, "silver_bar": 10637, "raw_leerstein": 2482, "ashen_pelt": 148, "cinder_fang": 30522, "blackash_horn": 4, "frostmarked_claw": 78233, "diamond": 79614, "gold_bar": 13, "ruby_bar": 14681, "magic_log": 41698, "cooked_sardine": 41, "gilded_hide": 2573, "emerald_bar": 305, "voidmarrow_tusk": 1210, "ember_core": 151, "urglut_ore": 45, "void_crystal": 187, "ember": 12803, "swift_brew": 68, "moertel": 108, "an_aschekuerbis": 55, "cooked_glasseel": 46, "willow_log": 9580, "dragon_scale": 157, "gem_bernstein_chip": 23, "gem_frost_chip": 16, "gem_bernstein_cut": 6, "gem_frost_cut": 3, "gem_bernstein_flawless": 10, "gem_frost_flawless": 5, "gem_leere_flawless": 1, "gem_frost_star": 23, "gem_bernstein_star": 12, "gem_bernstein_perfect": 7, "gem_frost_perfect": 10, "gem_granat_chip": 11, "gem_smaragd_chip": 5, "gem_granat_cut": 13, "gem_smaragd_cut": 6, "gem_granat_flawless": 32, "gem_smaragd_flawless": 14, "gem_granat_star": 3, "gem_smaragd_star": 2, "gem_granat_perfect": 46, "gem_smaragd_perfect": 14, "bones": 2444, "beast_hide": 28, "glow_crystal": 10, "ashwolf_fang": 7, "troph_ashwolf": 2, "moon_silver": 62, "cooked_trout": 5, "bell_rope": 236, "rope_frayed_hemp": 132, "rope_empty_glove": 15, "rope_bell_clapper": 44, "grimweed": 10811, "void_shard": 2213, "troph_rope_puller": 2, "bronze_bar": 1, "glutstaub": 201, "glimmer_essenz": 15, "aschegruben_split": 17, "boss_sigil": 3, "chitin_shard": 65, "spark_gland": 8, "smoldering_carapace": 29, "leckerli": 2, "nekropole_split": 12, "marmor_block": 3, "spinnensiegel_f2": 1, "spinnensiegel_f1": 1, "spinnensiegel_f4": 1, "willow_stave": 45, "sp_moorwurm": 656, "bauholz": 195, "name_ash": 26, "imprint_pressed_ash": 15, "imprint_memory_dust": 6, "eisen_beschlag": 56, "kaefiggitter": 37, "glasscheibe": 103, "glutglas": 8, "normal_log": 1380, "lehmziegel": 22, "lehm": 620, "spider_severed_leg": 14, "spider_venom_gland": 7, "spinnensiegel_f3": 1, "spider_silk": 4, "scorched_pelt": 8, "ember_fang": 1, "slag_pearl": 37, "slag_crust": 23, "slag_crawler_limb": 7, "slag_furnace_eye": 4, "cooked_shrimp": 311, "rattensiegel_f3": 1, "shrimp": 478, "rat_plague_heart": 8, "rat_mangy_pelt": 17, "rattensiegel_f1": 1, "troph_rat": 2, "rattensiegel_f2": 1, "gs_spangenrohling": 1, "rattensiegel_f4": 1, "rat_pestilence_core": 1, "goblin_warlord_skull": 7, "troph_goblin": 10, "goblin_grog_flask": 53, "ruby": 103, "veteran_chest": 3, "hort_chest": 2, "hort_frag1": 1, "wooden_crate": 18, "tyrant_hoard": 6, "hort_frag2": 1, "glutbarsch": 4, "hort_frag3": 1, "hort_frag4": 1}, "boosts": {"lucky_charm": 1797564476153, "swift_brew": 1797564401172, "ev_bergsegen": 1797564351901}, "lang": "en"};
+function L(s) { return s; }
+function tr(a, b) { return a; }
+function fmt(n) { return String(n); }
+function toast(m) { window.__toasts = (window.__toasts || []); window.__toasts.push(String(m)); }
+function save() { window.__saves = (window.__saves || 0) + 1; S.lastSeen = Date.now(); }
+function updateBoostBar() { window.__boostBar = (window.__boostBar || 0) + 1; }
+function bestandGesamt(id) { return (S.inventory[id] || 0) + ((S.vault && S.vault[id]) || 0); }
+function trankDauerMs(id) { const b = BOOSTS[id]; return (b && b.dur) ? b.dur : 0; }
+function trankZaehltMit(id) { if (/^(chron_|fluch_|ev_)/.test(id)) return false; return ['aufbruch','nachglut','willkommen','zirkel_gunst'].indexOf(id) < 0; }
+function traenkeAktiv() { const now = Date.now(), out = []; Object.keys(S.boosts || {}).forEach(function (id) { if (S.boosts[id] > now && BOOSTS[id] && trankZaehltMit(id)) out.push(id); }); return out; }
+/* ---- 模拟真实 useBoost 的三瓶上限判定 ---- */
+function useBoost(id, auto) {
+  if (bestandGesamt(id) <= 0) return false;
+  const b = BOOSTS[id]; if (!b) return false;
+  if (trankZaehltMit(id) && !(S.boosts[id] > Date.now())) {
+    const laufen = traenkeAktiv();
+    if (laufen.length >= ((typeof window !== 'undefined' && window.__ewTrankCap) ? window.__ewTrankCap() : TRANK_GRENZE)) { if (!auto) window.__trankModal = (window.__trankModal || 0) + 1; return false; }
+  }
+  S.boosts[id] = Date.now() + trankDauerMs(id);
+  updateBoostBar();
+  return true;
+}
+const TRANK_GRENZE = 3;
+
+/* ---- 模拟技能 / 等级（与 game.js 同一套经验公式与换算） ---- */
+const XP_REQ_MULT = 12;
+function xpForLevel(level) { let total = 0; for (let l = 1; l < level; l++) { const base = Math.floor(l + 300 * Math.pow(2, l / 7)) / 4; let m = Math.min(XP_REQ_MULT, 4.8 + l * 0.36); if (l < 6) m *= 0.8; if (l >= 20 && l <= 58) m *= 1 - 0.48 * Math.sin(Math.PI * (l - 20) / 38); if (l >= 58) m *= Math.max(0.20, 1 - 0.80 * Math.min(1, (l - 57) / 43)); total += Math.floor(base * m); } return total; }
+function levelForXp(xp, cap) { let lo = 1, hi = cap || CFG.maxLevel; if (!(xp >= xpForLevel(2))) return 1; while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (xpForLevel(mid) <= xp) lo = mid; else hi = mid - 1; } return lo; }
+const SKILLS = [
+  { id: 'gear', name: 'Ausrüstung', kind: 'gear', section: 'COMBAT' },
+  { id: 'melee', name: 'Nahkampf', kind: 'combat', section: 'COMBAT' },
+  { id: 'hitpoints', name: 'Lebenspunkte', kind: 'combatskill', section: 'COMBAT' },
+  { id: 'range', name: 'Fernkampf', kind: 'combatskill', section: 'COMBAT' },
+  { id: 'magic', name: 'Rufen', kind: 'combatskill', section: 'COMBAT' },
+  { id: 'defence', name: 'Verteidigung', kind: 'combatskill', section: 'COMBAT' },
+  { id: 'dungeons', name: 'Dungeons', kind: 'dungeon', section: 'COMBAT' },
+  { id: 'worldboss', name: 'Weltboss', kind: 'worldboss', section: 'COMBAT' },
+  { id: 'megaboss', name: 'Wochen-Titan', kind: 'megaboss', section: 'COMBAT' },
+  { id: 'mining', name: 'Bergbau', kind: 'gather', section: 'SKILLS' },
+  { id: 'woodcutting', name: 'Holzfällen', kind: 'gather', section: 'SKILLS' },
+  { id: 'fishing', name: 'Angeln', kind: 'gather', section: 'SKILLS' },
+  { id: 'smithing', name: 'Schmieden', kind: 'process', section: 'SKILLS' },
+  { id: 'cooking', name: 'Kochen', kind: 'process', section: 'SKILLS' },
+  { id: 'firemaking', name: 'Feuermachen', kind: 'process', section: 'SKILLS' },
+  { id: 'fletching', name: 'Schnitzkunst', kind: 'process', section: 'SKILLS' },
+  { id: 'cultivating', name: 'Anbau', kind: 'gather', section: 'SKILLS' },
+  { id: 'crafting', name: 'Feinhandwerk', kind: 'process', section: 'SKILLS' },
+  { id: 'thieving', name: 'Diebstahl', kind: 'gather', section: 'SKILLS' },
+  { id: 'hunting', name: 'Jagd', kind: 'hunting', section: 'SKILLS', nav: 'COMBAT' },
+  { id: 'alchemy', name: 'Alchemie', kind: 'process', section: 'SKILLS' },
+  { id: 'lapidary', name: 'Steinschleifen', kind: 'process', section: 'SKILLS' },
+  { id: 'emberhunt', name: 'Glutjagd', kind: 'gather', section: 'SKILLS' },
+  { id: 'cremating', name: 'Einäscherung', kind: 'cremating', section: 'SKILLS' },
+  { id: 'enchanting', name: 'Ritzen', kind: 'enchanting', section: 'SKILLS' }
+];
+function skillCap(id) { return CFG.maxLevel; }
+function skillLevel(id) { return levelForXp(S.skills[id].xp, skillCap(id)); }
+S.skills = { gear: { xp: 0 }, melee: { xp: 1189599 }, hitpoints: { xp: 411873 }, range: { xp: 0 }, magic: { xp: 0 }, defence: { xp: 19052 }, dungeons: { xp: 0 }, worldboss: { xp: 0 }, megaboss: { xp: 0 }, mining: { xp: 47068684 }, woodcutting: { xp: 65034955 }, fishing: { xp: 51103036 }, smithing: { xp: 5092418 }, cooking: { xp: 5630823 }, firemaking: { xp: 47003776 }, fletching: { xp: 285236 }, cultivating: { xp: 8627540 }, crafting: { xp: 1200951 }, thieving: { xp: 16706695 }, hunting: { xp: 34355 }, alchemy: { xp: 24794 }, lapidary: { xp: 8256044 }, emberhunt: { xp: 26337986 }, cremating: { xp: 53426 }, enchanting: { xp: 2100566 } };
+
+window.__EW_TR = { get S(){ return S; }, save: save, dirty: dirty, ITEMS: ITEMS, BOOSTS: BOOSTS, CRATES: CRATES, SP_TRUHE_STUFE: SP_TRUHE_STUFE,
+  L: L, tr: tr, fmt: fmt, toast: toast, updateBoostBar: updateBoostBar, useBoost: useBoost, traenkeAktiv: traenkeAktiv, trankZaehltMit: trankZaehltMit,
+  bestandGesamt: bestandGesamt, trankDauerMs: trankDauerMs, SKILLS: SKILLS, CFG: CFG, skillLevel: skillLevel, skillCap: skillCap,
+  xpForLevel: xpForLevel, levelForXp: levelForXp, capPatched: true };
+</script>
+<script src="../ew-trainer.js"></script>
+</body></html>
